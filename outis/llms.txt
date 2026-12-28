@@ -1,0 +1,9 @@
+# Outis
+
+Outis is 100% on-device iPhone location simulation. No computer, no cable, no tether.
+
+Capabilities: Pin Drop, Drive Sim, Find My Ready, Wi-Fi and 5G or cellular via LocalDevVPN and a quick Airplane Mode handshake.
+
+Independent build. No recurring subscription required.
+
+Early access: follow or DM @lyricsaucedo.dev on Instagram, https://instagram.com/lyricsaucedo.dev

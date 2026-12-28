@@ -755,19 +755,19 @@
         href: "https://jessesparks714.com/",
         name: "Jesse Sparks",
         type: "MMA & merch store",
-        img: "assets/jessesparks.png",
+        img: "/portfolio/assets/jessesparks.png",
       },
       {
         href: "https://sjrnr.myshopify.com/",
         name: "SJRNR",
         type: "Faith-driven streetwear",
-        img: "assets/sjrnr.png",
+        img: "/portfolio/assets/sjrnr.png",
       },
       {
         href: "https://orthodoxiconscorona.com/",
         name: "Orthodox Icons",
         type: "Sacred e-commerce",
-        img: "assets/orthodoxicons.png",
+        img: "/portfolio/assets/orthodoxicons.png",
       },
     ];
 
@@ -1218,50 +1218,50 @@
       {
         name: "Jesse Sparks",
         meta: "MMA & merch · 2026",
-        img: "assets/jessesparks.png",
+        img: "/portfolio/assets/jessesparks.png",
         href: "https://jessesparks714.com/",
       },
       {
         name: "SJRNR",
         meta: "Streetwear · 2026",
-        img: "assets/sjrnr.png",
+        img: "/portfolio/assets/sjrnr.png",
         href: "https://sjrnr.myshopify.com/",
       },
       {
         name: "Orthodox Icons",
         meta: "E-commerce · 2026",
-        img: "assets/orthodoxicons.png",
+        img: "/portfolio/assets/orthodoxicons.png",
         href: "https://orthodoxiconscorona.com/",
       },
       {
         name: "Just the D",
         meta: "Surf & streetwear · 2023",
-        img: "assets/justhed.webp",
+        img: "/portfolio/assets/justhed.webp",
         animated: true,
         href: "https://justthed.com/",
       },
       {
         name: "Sarah's Lens",
         meta: "Photography · 2024",
-        img: "assets/sarah.png",
+        img: "/portfolio/assets/sarah.png",
         href: "https://smaisanophotography.com/",
       },
       {
         name: "charmedbybanana",
         meta: "E-commerce · 2025",
-        img: "assets/charmed.png",
+        img: "/portfolio/assets/charmed.png",
         href: "https://www.charmedbybanana.com/",
       },
       {
         name: "Blessed Beauty",
         meta: "Beauty · 2025",
-        img: "assets/blessedbeauty.png",
+        img: "/portfolio/assets/blessedbeauty.png",
         href: "https://lyricsaucedo-dev.github.io/blessedbeauty/",
       },
       {
         name: "Conceiving Victory",
         meta: "Brand site · 2025",
-        img: "assets/conceiving.png",
+        img: "/portfolio/assets/conceiving.png",
         href: "https://conceiving-victory.vercel.app/",
       },
     ];
@@ -2716,14 +2716,14 @@
     scene.add(new THREE.DirectionalLight(0x857f72, 0.4).translateX(-3.5).translateY(1).translateZ(1.4));
 
     const work = [
-      { key: "jesse", src: "assets/jessesparks.png" },
-      { key: "sjrnr", src: "assets/sjrnr.png" },
-      { key: "orthodox", src: "assets/orthodoxicons.png" },
-      { key: "justhed", src: "assets/justhed.webp" },
-      { key: "sarah", src: "assets/sarah.png" },
-      { key: "blessed", src: "assets/blessedbeauty.png" },
-      { key: "charmed", src: "assets/charmed.png" },
-      { key: "conceiving", src: "assets/conceiving.png" },
+      { key: "jesse", src: "/portfolio/assets/jessesparks.png" },
+      { key: "sjrnr", src: "/portfolio/assets/sjrnr.png" },
+      { key: "orthodox", src: "/portfolio/assets/orthodoxicons.png" },
+      { key: "justhed", src: "/portfolio/assets/justhed.webp" },
+      { key: "sarah", src: "/portfolio/assets/sarah.png" },
+      { key: "blessed", src: "/portfolio/assets/blessedbeauty.png" },
+      { key: "charmed", src: "/portfolio/assets/charmed.png" },
+      { key: "conceiving", src: "/portfolio/assets/conceiving.png" },
     ];
     const htmlImgs = {};
     const creamMat = new THREE.MeshPhysicalMaterial({
@@ -3260,13 +3260,22 @@
     apply(0);
     setHud(0);
 
-    const mountRocket = (Loader) => {
+    const mountRocket = async (Loader) => {
       if (!Loader) {
         console.warn("[process] GLTFLoader missing — rocket.glb skipped");
         return;
       }
-      new Loader().load(
-        "assets/rocket.glb",
+      const loader = new Loader();
+      try {
+        const { MeshoptDecoder } = await import(
+          "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/meshopt_decoder.module.js"
+        );
+        loader.setMeshoptDecoder(MeshoptDecoder);
+      } catch (err) {
+        console.warn("[process] MeshoptDecoder failed — rocket.glb may not load", err);
+      }
+      loader.load(
+        "/portfolio/assets/rocket.glb",
         (gltf) => {
           const model = gltf.scene;
           model.traverse((obj) => {
