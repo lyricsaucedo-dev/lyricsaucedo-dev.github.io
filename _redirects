@@ -1,0 +1,3 @@
+# Directory indexes work with or without a trailing slash.
+/portfolio    /portfolio/    301
+/outis        /outis/        301

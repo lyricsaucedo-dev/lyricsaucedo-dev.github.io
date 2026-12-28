@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Outis. Location simulation that stays on the iPhone.</title>
+  <meta name="description" content="Outis is 100% on-device iPhone location simulation. No computer, no cable, no tether. Pin Drop, Drive Sim, and Find My, on Wi-Fi or 5G. Follow @lyricsaucedo.dev on Instagram for early access.">
+  <meta name="theme-color" content="#050505">
+  <link rel="canonical" href="https://lyricsaucedo.dev/outis/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Outis">
+  <meta property="og:title" content="Outis. Location simulation that stays on the iPhone.">
+  <meta property="og:description" content="Outis is 100% on-device iPhone location simulation. No computer, no cable, no tether.">
+  <meta property="og:url" content="https://lyricsaucedo.dev/outis/">
+  <meta property="og:image" content="https://lyricsaucedo.dev/outis/assets/outis-poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Outis. Location simulation that stays on the iPhone.">
+  <meta name="twitter:description" content="Outis is 100% on-device iPhone location simulation. No computer, no cable, no tether.">
+  <meta name="twitter:image" content="https://lyricsaucedo.dev/outis/assets/outis-poster.jpg">
+  <link rel="icon" href="/outis/assets/device-cell.png">
+  <link rel="preload" href="/outis/assets/fonts/league-spartan.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/outis/assets/fonts/familjen.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/outis/assets/outis-poster.jpg" as="image">
+  <link rel="stylesheet" href="/outis/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Outis",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "iOS",
+    "description": "Outis is 100% on-device iPhone location simulation. No computer, no cable, no tether.",
+    "author": {
+      "@type": "Person",
+      "name": "Lyric Saucedo",
+      "url": "https://instagram.com/lyricsaucedo.dev"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="wordmark" href="#top">Outis</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#modes">Modes</a>
+      <a href="#untethered">On the phone</a>
+      <a href="#release">Release</a>
+    </nav>
+    <a class="nav-cta" href="https://instagram.com/lyricsaucedo.dev" rel="noopener noreferrer">Instagram</a>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="hero-kicker">100% on device</p>
+        <h1 id="hero-title">
+          <span class="line"><span>Entirely on</span></span>
+          <span class="line"><span>the iPhone.</span></span>
+        </h1>
+        <p class="hero-lead">Outis simulates your iPhone location entirely on the phone. No tether. No recurring subscription.</p>
+        <div class="hero-actions">
+          <a class="btn btn-fill" href="https://instagram.com/lyricsaucedo.dev" rel="noopener noreferrer">DM @lyricsaucedo.dev</a>
+          <a class="btn btn-ghost" href="#modes">See the modes</a>
+        </div>
+      </div>
+
+      <figure class="hero-stage">
+        <video
+          id="reel"
+          class="reel"
+          muted
+          loop
+          playsinline
+          autoplay
+          preload="metadata"
+          poster="/outis/assets/outis-poster.jpg"
+          aria-label="Studio reel of an iPhone running Outis, lit from above on a black stage."
+        >
+          <source src="/outis/assets/outis-reel.mp4" type="video/mp4">
+        </video>
+        <img class="reel-still" src="/outis/assets/outis-poster.jpg" alt="Studio photograph of an iPhone running Outis under a single overhead light, with the words No computer. No cable." width="1080" height="1920">
+        <button class="pause" id="pause" type="button" aria-pressed="false">Pause reel</button>
+      </figure>
+    </section>
+
+    <section class="modes" id="modes" data-mode="pin" aria-labelledby="modes-title">
+      <div class="modes-copy">
+        <h2 id="modes-title">Place it. Drive it. Keep it on the phone.</h2>
+        <div class="mode-switch" role="tablist" aria-label="Outis modes">
+          <button class="mode-tab" role="tab" id="tab-pin" aria-controls="panel-pin" aria-selected="true" type="button">Pin Drop</button>
+          <button class="mode-tab" role="tab" id="tab-drive" aria-controls="panel-drive" aria-selected="false" tabindex="-1" type="button">Drive Sim</button>
+          <button class="mode-tab" role="tab" id="tab-cell" aria-controls="panel-cell" aria-selected="false" tabindex="-1" type="button">Cellular Handshake</button>
+        </div>
+
+        <div class="mode-panels">
+          <article class="mode-panel is-active" role="tabpanel" id="panel-pin" aria-labelledby="tab-pin">
+            <h3>Drop a pin anywhere, from the phone in your hand.</h3>
+            <p>Search a place or tap the map, then set the location. Find My and other location-aware apps read the place you chose.</p>
+          </article>
+          <article class="mode-panel" role="tabpanel" id="panel-drive" aria-labelledby="tab-drive" hidden>
+            <h3>Drive a route without leaving the phone.</h3>
+            <p>Drive Sim plays a smooth route on the device itself. The road can move while the phone stays untethered.</p>
+          </article>
+          <article class="mode-panel" role="tabpanel" id="panel-cell" aria-labelledby="tab-cell" hidden>
+            <h3>Wi-Fi or 5G. Still no cable.</h3>
+            <p>Outis runs on Wi-Fi or cellular. LocalDevVPN and a quick Airplane Mode handshake let the phone reach its own location service.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="modes-visual" aria-hidden="false">
+        <div class="mode-photo" data-mode="pin">
+          <img src="/outis/assets/city-grid.jpg" alt="Overhead night photograph of a dark city grid, streets drawn as thin silver lines." width="864" height="1152">
+        </div>
+        <div class="mode-photo" data-mode="drive">
+          <img src="/outis/assets/night-drive.jpg" alt="Night drive through a wet city street, seen from inside the car, headlights streaking on the road." width="1280" height="720">
+        </div>
+        <div class="mode-photo" data-mode="cell">
+          <img src="/outis/assets/titanium.jpg" alt="Macro photograph of brushed titanium catching a cold rim of light." width="1280" height="720">
+        </div>
+        <div class="mode-device" data-mode="pin">
+          <img src="/outis/assets/device-pin.png" alt="Outis on an iPhone, search open to set a destination." width="1080" height="1920">
+        </div>
+        <div class="mode-device" data-mode="drive">
+          <img src="/outis/assets/device-drive.png" alt="Outis on an iPhone showing a live drive route through Shibuya." width="1080" height="1920">
+        </div>
+        <div class="mode-device" data-mode="cell">
+          <img src="/outis/assets/device-cell.png" alt="Outis armed on an iPhone in the studio, the location set on the device itself." width="1080" height="1920">
+        </div>
+      </div>
+    </section>
+
+    <section class="seam" id="untethered" aria-labelledby="seam-title">
+      <div class="seam-sticky">
+        <div class="seam-base">
+          <img src="/outis/assets/titanium.jpg" alt="" width="1280" height="720">
+        </div>
+        <div class="seam-next">
+          <img src="/outis/assets/night-drive.jpg" alt="A wet night road opening out of brushed titanium, headlights streaking forward." width="1280" height="720">
+        </div>
+        <div class="seam-copy">
+          <h2 id="seam-title">The cable stays off the desk.</h2>
+          <p>Legacy tools such as GeoPort keep the phone tied to a computer. Outis keeps the simulation on the iPhone, with a cleaner interface and no subscription required to keep using it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="facts" aria-labelledby="facts-title">
+      <h2 id="facts-title">Four things it does, all on the phone.</h2>
+      <ul class="fact-list">
+        <li>
+          <h3>Pin Drop</h3>
+          <p>Place your location anywhere, straight from the phone.</p>
+        </li>
+        <li>
+          <h3>Drive Sim</h3>
+          <p>Smooth route and drive simulation, on the device.</p>
+        </li>
+        <li>
+          <h3>Find My Ready</h3>
+          <p>Works with Find My and location-aware apps.</p>
+        </li>
+        <li>
+          <h3>Wi-Fi and 5G</h3>
+          <p>Untethered on Wi-Fi or cellular, with LocalDevVPN and a quick Airplane Mode handshake.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="release" id="release" aria-labelledby="release-title">
+      <div class="release-photo">
+        <img src="/outis/assets/city-grid.jpg" alt="" width="864" height="1152">
+      </div>
+      <div class="release-copy">
+        <h2 id="release-title">Early access starts with a message.</h2>
+        <p>Follow or DM Lyric on Instagram for release updates. An Outis Discord is being weighed by interest, not opened yet.</p>
+        <a class="btn btn-fill" href="https://instagram.com/lyricsaucedo.dev" rel="noopener noreferrer">Follow @lyricsaucedo.dev</a>
+
+        <div class="gauge" id="gauge">
+          <p class="gauge-label" id="gauge-label">Want an Outis Discord?</p>
+          <div class="gauge-actions" role="group" aria-labelledby="gauge-label">
+            <button class="vote" type="button" data-vote="yes" aria-pressed="false">Yes, I want the Discord</button>
+            <button class="vote" type="button" data-vote="later" aria-pressed="false">Not yet</button>
+          </div>
+          <p class="gauge-status" id="gauge-status" role="status">Your choice stays on this device. Nothing is sent.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-mark">Outis</p>
+    <p>100% on iPhone. No computer. No cable.</p>
+    <nav aria-label="Footer">
+      <a href="#modes">Modes</a>
+      <a href="#untethered">On the phone</a>
+      <a href="https://instagram.com/lyricsaucedo.dev" rel="noopener noreferrer">@lyricsaucedo.dev</a>
+    </nav>
+  </footer>
+
+  <script src="/outis/script.js"></script>
+</body>
+</html>
